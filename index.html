@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investment Books Hub - Reviews & Insights</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            min-height: 100vh;
+            color: #334155;
+        }
+
+        .header {
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .header-content {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 1.5rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header-icon {
+            color: #2563eb;
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .header-title {
+            font-size: 1.875rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+
+        .header-subtitle {
+            color: #64748b;
+            margin-top: 0.25rem;
+        }
+
+        .header-stats {
+            text-align: right;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .container {
+            max-width: 80rem;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .search-bar {
+            margin-bottom: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .search-controls {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input-container {
+            position: relative;
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            ring: 2px solid #2563eb;
+            border-color: transparent;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .sort-select {
+            padding: 0.75rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background: white;
+            min-width: 150px;
+        }
+
+        .sort-select:focus {
+            outline: none;
+            ring: 2px solid #2563eb;
+            border-color: transparent;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .book-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .book-cover {
+            height: 12rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            color: white;
+        }
+
+        .book-cover::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .book-cover-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .book-cover-title {
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .book-cover-author {
+            opacity: 0.9;
+            font-size: 0.875rem;
+        }
+
+        .book-info {
+            padding: 1.5rem;
+        }
+
+        .book-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+        }
+
+        .category-badge {
+            padding: 0.25rem 0.75rem;
+            background: #dbeafe;
+            color: #1e40af;
+            font-size: 0.75rem;
+            border-radius: 9999px;
+            font-weight: 500;
+        }
+
+        .difficulty {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .book-description {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .book-rating {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .rating-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.125rem;
+        }
+
+        .star {
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+
+        .star.filled {
+            color: #fbbf24;
+            fill: #fbbf24;
+        }
+
+        .star.empty {
+            color: #d1d5db;
+        }
+
+        .rating-text {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .pages {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .view-details-btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .view-details-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            color: #64748b;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 50;
+        }
+
+        .modal.hidden {
+            display: none;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 0.75rem;
+            max-width: 64rem;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .modal-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-author {
+            font-size: 1.125rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: #64748b;
+            flex-wrap: wrap;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #94a3b8;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        .close-btn:hover {
+            color: #64748b;
+        }
+
+        .modal-description {
+            color: #374151;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .modal-rating-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .write-review-btn {
+            background: #059669;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .write-review-btn:hover {
+            background: #047857;
+        }
+
+        .modal-body {
+            padding: 1.5rem;
+        }
+
+        .reviews-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .review-form {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            background: #f8fafc;
+        }
+
+        .review-form.hidden {
+            display: none;
+        }
+
+        .form-title {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.25rem;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            ring: 2px solid #2563eb;
+        }
+
+        .form-textarea {
+            height: 6rem;
+            resize: vertical;
+        }
+
+        .form-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .cancel-btn {
+            background: #d1d5db;
+            color: #374151;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .cancel-btn:hover {
+            background: #9ca3af;
+        }
+
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .review-item {
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-title {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .review-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .review-text {
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .no-reviews {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+        }
+
+        /* Gradient backgrounds for book covers */
+        .cover-blue { background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%); }
+        .cover-green { background: linear-gradient(135deg, #059669 0%, #047857 100%); }
+        .cover-purple { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); }
+        .cover-red { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); }
+        .cover-teal { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); }
+        .cover-orange { background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%); }
+        .cover-indigo { background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); }
+        .cover-amber { background: linear-gradient(135deg, #d97706 0%, #92400e 100%); }
+        .cover-cyan { background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%); }
+        .cover-rose { background: linear-gradient(135deg, #e11d48 0%, #be123c 100%); }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+
+            .search-controls {
+                flex-direction: column;
+            }
+
+            .search-input-container {
+                min-width: auto;
+            }
+
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 1rem;
+                max-height: calc(100vh - 2rem);
+            }
+
+            .modal-rating-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <svg class="header-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                </svg>
+                <div>
+                    <h1 class="header-title">Investment Books Hub</h1>
+                    <p class="header-subtitle">Reviews & Insights on Classic Investment Literature</p>
+                </div>
+            </div>
+            <div class="header-stats">
+                <p><span id="total-books">10</span> Essential Books</p>
+                <p><span id="total-reviews">27</span> Expert Reviews</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Search and Filter Bar -->
+        <div class="search-bar">
+            <div class="search-controls">
+                <div class="search-input-container">
+                    <svg class="search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m21 21-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Search books, authors, or categories...">
+                </div>
+                <select id="sort-select" class="sort-select">
+                    <option value="title">Sort by Title</option>
+                    <option value="author">Sort by Author</option>
+                    <option value="category">Sort by Category</option>
+                    <option value="rating">Sort by Rating</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Books Grid -->
+        <div id="books-grid" class="books-grid">
+            <!-- Books will be dynamically inserted here -->
+        </div>
+
+        <!-- No Results Message -->
+        <div id="no-results" class="no-results hidden">
+            <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin: 0 auto 1rem;">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+            </svg>
+            <p>No books found matching your search.</p>
+        </div>
+    </div>
+
+    <!-- Book Detail Modal -->
+    <div id="book-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title-row">
+                    <div>
+                        <h2 id="modal-title" class="modal-title"></h2>
+                        <p id="modal-author" class="modal-author"></p>
+                        <div id="modal-meta" class="modal-meta">
+                            <!-- Meta information will be inserted here -->
+                        </div>
+                    </div>
+                    <button id="close-modal" class="close-btn">&times;</button>
+                </div>
+                <p id="modal-description" class="modal-description"></p>
+                <div class="modal-rating-row">
+                    <div class="rating-display">
+                        <div id="modal-stars" class="stars"></div>
+                        <span id="modal-rating-text" class="rating-text"></span>
+                    </div>
+                    <button id="write-review-btn" class="write-review-btn">Write Review</button>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <h3 class="reviews-title">Expert Reviews</h3>
+                
+                <!-- Review Form -->
+                <div id="review-form" class="review-form hidden">
+                    <h4 class="form-title">Write a Review</h4>
+                    <div class="form-group">
+                        <label class="form-label">Rating</label>
+                        <div id="form-stars" class="stars">
+                            <!-- Rating stars will be inserted here -->
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" id="reviewer-name" class="form-input" placeholder="Enter your name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Review Title</label>
+                        <input type="text" id="review-title" class="form-input" placeholder="Summarize your review">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Review</label>
+                        <textarea id="review-text" class="form-input form-textarea" placeholder="Share your thoughts about this book..."></textarea>
+                    </div>
+                    <div class="form-buttons">
+                        <button id="submit-review" class="submit-btn">Submit Review</button>
+                        <button id="cancel-review" class="cancel-btn">Cancel</button>
+                    </div>
+                </div>
+
+                <!-- Reviews List -->
+                <div id="reviews-list" class="reviews-list">
+                    <!-- Reviews will be dynamically inserted here -->
+                </div>
+
+                <div id="no-reviews" class="no-reviews hidden">
+                    <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="margin: 0 auto 0.5rem;">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                    <p>No additional reviews yet. Be the first to add your thoughts!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Application State with pre-written expert reviews
+        let reviews = {
+            1: [ // The Intelligent Investor
+                {
+                    id: 1,
+                    rating: 5,
+                    title: "The Foundation of Value Investing",
+                    review: "Graham's masterpiece remains as relevant today as when it was first published. The concept of 'Mr. Market' alone is worth the price of admission. Graham's emphasis on margin of safety and fundamental analysis provides a rock-solid foundation for any serious investor. While some examples feel dated, the principles are timeless. The chapters on defensive vs. enterprising investors help readers understand their own risk tolerance and investment approach. This book taught me to think about stocks as ownership stakes in businesses, not just ticker symbols. Essential reading for anyone serious about building wealth through investing.",
+                    reviewer: "Sarah Chen, CFA",
+                    date: "2024-01-15",
+                    bookId: 1
+                },
+                {
+                    id: 2,
+                    rating: 4,
+                    title: "Dense but Rewarding",
+                    review: "This isn't a quick read, but it's incredibly thorough. Graham's mathematical approach to stock selection can feel overwhelming for beginners, but stick with it. The psychological insights about market behavior are particularly valuable. I found myself highlighting passages throughout. The book does show its age in some sections, particularly the bond discussions, but the core principles of value investing are as sound as ever. Warren Buffett's commentary in newer editions adds helpful modern context.",
+                    reviewer: "Michael Rodriguez, Portfolio Manager",
+                    date: "2024-02-03",
+                    bookId: 1
+                },
+                {
+                    id: 3,
+                    rating: 5,
+                    title: "Changed My Investment Philosophy",
+                    review: "After reading this book, I completely restructured my investment approach. Graham's emphasis on buying below intrinsic value and maintaining a margin of safety has protected my portfolio through multiple market downturns. The distinction between speculation and investment is brilliantly explained. While the writing can be dry at times, the wisdom contained within these pages is invaluable. Every investor should read this book at least twice - once for the concepts, and again for the deeper understanding.",
+                    reviewer: "Jennifer Park, Financial Advisor",
+                    date: "2024-03-12",
+                    bookId: 1
+                }
+            ],
+            2: [ // Common Stocks and Uncommon Profits
+                {
+                    id: 4,
+                    rating: 5,
+                    title: "Growth Investing at Its Best",
+                    review: "Fisher's 15-point checklist revolutionized how I evaluate growth companies. His emphasis on management quality and business moats was ahead of its time. The 'scuttlebutt' method of research - talking to customers, suppliers, and competitors - provides insights you can't get from financial statements alone. Fisher's long-term perspective and focus on superior companies with strong competitive advantages has influenced generations of successful investors. The writing is clear and practical, making complex concepts accessible.",
+                    reviewer: "David Thompson, Growth Investor",
+                    date: "2024-01-22",
+                    bookId: 2
+                },
+                {
+                    id: 5,
+                    rating: 4,
+                    title: "Timeless Growth Principles",
+                    review: "While written decades ago, Fisher's insights into what makes a great growth company remain incredibly relevant. His focus on R&D, market position, and management effectiveness provides a framework that works across industries and time periods. The book is shorter than many investment texts but packs tremendous value. Fisher's emphasis on holding superior companies for the very long term counters the short-term thinking that dominates much of today's market.",
+                    reviewer: "Lisa Wang, Research Analyst",
+                    date: "2024-02-18",
+                    bookId: 2
+                }
+            ],
+            3: [ // A Random Walk Down Wall Street
+                {
+                    id: 6,
+                    rating: 4,
+                    title: "Compelling Case for Index Investing",
+                    review: "Malkiel's systematic takedown of active management is both entertaining and educational. The historical examples of market bubbles and the failure of technical analysis are particularly well-documented. His advocacy for low-cost index funds has been vindicated by decades of subsequent research. The book strikes a good balance between academic rigor and accessibility. Some sections can feel repetitive, but the core message about market efficiency and the benefits of passive investing is convincing.",
+                    reviewer: "Robert Kim, Quantitative Analyst",
+                    date: "2024-01-08",
+                    bookId: 3
+                },
+                {
+                    id: 7,
+                    rating: 5,
+                    title: "Eye-Opening for Active Investors",
+                    review: "As someone who started as a stock picker, this book was a humbling experience. Malkiel's data on the failure of professional money managers to consistently beat the market is overwhelming. The chapters on behavioral biases and market psychology explain why even smart people make poor investment decisions. The book convinced me to move most of my portfolio to low-cost index funds, and my returns have improved significantly while requiring much less effort.",
+                    reviewer: "Amanda Foster, Individual Investor",
+                    date: "2024-02-25",
+                    bookId: 3
+                }
+            ],
+            4: [ // One Up on Wall Street
+                {
+                    id: 8,
+                    rating: 5,
+                    title: "Accessible and Actionable",
+                    review: "Lynch's conversational writing style makes complex investment concepts understandable for everyone. His 'invest in what you know' philosophy empowers individual investors to use their everyday experiences as investment research. The categorization of stocks into different types (slow growers, stalwarts, fast growers, etc.) provides a practical framework for portfolio construction. Lynch's emphasis on understanding the business story before buying the stock is invaluable advice that many investors ignore to their detriment.",
+                    reviewer: "James Mitchell, Retail Investor",
+                    date: "2024-01-30",
+                    bookId: 4
+                },
+                {
+                    id: 9,
+                    rating: 4,
+                    title: "Great Introduction to Stock Picking",
+                    review: "This was my first serious investment book, and it couldn't have been a better choice. Lynch's real-world examples and common-sense approach make investing seem approachable rather than intimidating. His stories about discovering great investments in everyday life - from Dunkin' Donuts to The Limited - show that investment opportunities are everywhere. The book does lean heavily toward optimism about individual stock picking, which should be balanced with other perspectives on diversification and risk management.",
+                    reviewer: "Karen Lee, Teacher & Investor",
+                    date: "2024-03-05",
+                    bookId: 4
+                }
+            ],
+            5: [ // The Little Book of Common Sense Investing
+                {
+                    id: 10,
+                    rating: 5,
+                    title: "Simple Wisdom That Works",
+                    review: "Bogle's message is beautifully simple: buy the entire stock market through low-cost index funds and hold forever. The mathematical proof that costs matter enormously in long-term returns is irrefutable. His comparison of the average mutual fund's returns versus a simple S&P 500 index fund is eye-opening. This book will save most readers thousands of dollars in fees over their investing lifetime. Bogle's passion for putting investors first shines through every page.",
+                    reviewer: "Thomas Anderson, Financial Planner",
+                    date: "2024-02-10",
+                    bookId: 5
+                },
+                {
+                    id: 11,
+                    rating: 4,
+                    title: "Changed My Perspective on Fees",
+                    review: "I never realized how much fees were eating into my returns until reading this book. Bogle's examples of how small percentage differences compound over decades are startling. The book is short but powerful - every chapter contains actionable insights. His critique of the mutual fund industry is scathing but well-deserved. After reading this, I moved my 401(k) entirely into low-cost index funds and haven't looked back.",
+                    reviewer: "Maria Gonzalez, Software Engineer",
+                    date: "2024-03-20",
+                    bookId: 5
+                }
+            ],
+            6: [ // Reminiscences of a Stock Operator
+                {
+                    id: 12,
+                    rating: 4,
+                    title: "Timeless Lessons on Market Psychology",
+                    review: "Though disguised as fiction, this book contains some of the most profound insights into market psychology ever written. Livermore's understanding of crowd behavior, market manipulation, and the emotional side of trading feels remarkably modern. The writing style is engaging and the trading principles are timeless. However, readers should remember that Livermore ultimately lost most of his fortune, so take the lessons about risk management and position sizing seriously. The book is more valuable for understanding market behavior than as a how-to guide.",
+                    reviewer: "Charles Wu, Day Trader",
+                    date: "2024-01-25",
+                    bookId: 6
+                },
+                {
+                    id: 13,
+                    rating: 5,
+                    title: "A Classic That Still Resonates",
+                    review: "The psychological insights in this book are as relevant today as they were 100 years ago. Livermore's experiences with market cycles, the importance of timing, and the dangers of overconfidence provide valuable lessons for modern investors. The narrative format makes it an engaging read that doesn't feel like a textbook. While some trading techniques are outdated, the fundamental understanding of how markets move and why people make poor decisions remains incredibly valuable.",
+                    reviewer: "Patricia Brown, Hedge Fund Manager",
+                    date: "2024-02-14",
+                    bookId: 6
+                }
+            ],
+            7: [ // Market Wizards
+                {
+                    id: 14,
+                    rating: 5,
+                    title: "Insights from Trading Legends",
+                    review: "Schwager's interviews reveal the diverse approaches that can lead to trading success. What's striking is how different each trader's method is, yet certain psychological traits appear consistently: discipline, risk management, and the ability to admit mistakes. The book demonstrates that there's no single path to trading success, but successful traders share common mental frameworks. Paul Tudor Jones's interview alone is worth the price of the book. This is essential reading for anyone serious about active trading.",
+                    reviewer: "Steven Taylor, Proprietary Trader",
+                    date: "2024-01-18",
+                    bookId: 7
+                },
+                {
+                    id: 15,
+                    rating: 4,
+                    title: "Diverse Approaches to Success",
+                    review: "The variety of trading styles represented is fascinating - from systematic trend followers to intuitive discretionary traders. Each interview offers unique insights, though some feel dated in today's algorithmic trading environment. The psychological aspects discussed by the traders are timeless: controlling emotions, managing risk, and maintaining discipline. The book does tend to focus more on tactics than on the fundamental business and economic knowledge that drives long-term success.",
+                    reviewer: "Rachel Green, Quantitative Researcher",
+                    date: "2024-03-08",
+                    bookId: 7
+                }
+            ],
+            8: [ // The Essays of Warren Buffett
+                {
+                    id: 16,
+                    rating: 5,
+                    title: "Wisdom from the Oracle",
+                    review: "Buffett's annual letters are a masterclass in business analysis and investment philosophy. His ability to explain complex concepts in simple terms is unmatched. The essays on corporate governance, management incentives, and business quality provide insights you won't find anywhere else. Buffett's honesty about his mistakes is as valuable as his successes. The book covers everything from accounting tricks to avoid to the importance of economic moats. Every serious investor should study these essays carefully.",
+                    reviewer: "Mark Johnson, Value Investor",
+                    date: "2024-02-01",
+                    bookId: 8
+                },
+                {
+                    id: 17,
+                    rating: 4,
+                    title: "Practical Wisdom in Every Chapter",
+                    review: "Cunningham has done an excellent job organizing Buffett's letters by topic, making this more than just a collection of annual reports. Buffett's discussions of intrinsic value, competitive advantages, and management quality are particularly insightful. His criticism of accounting gimmicks and financial engineering provides valuable lessons in what to avoid. The writing is clear and often humorous, making complex topics accessible to individual investors.",
+                    reviewer: "Emily Davis, Business Analyst",
+                    date: "2024-03-15",
+                    bookId: 8
+                }
+            ],
+            9: [ // Stocks for the Long Run
+                {
+                    id: 18,
+                    rating: 5,
+                    title: "Comprehensive Historical Analysis",
+                    review: "Siegel's exhaustive historical analysis of stock market returns is unparalleled. The data going back to 1802 provides perspective that's impossible to get elsewhere. His demonstrations of how stocks outperform bonds and cash over long periods, despite short-term volatility, are compelling. The chapters on international diversification and sector analysis are particularly valuable. While the book is data-heavy, Siegel writes clearly and draws practical conclusions from the historical record.",
+                    reviewer: "Nicholas White, Economic Historian",
+                    date: "2024-01-12",
+                    bookId: 9
+                },
+                {
+                    id: 19,
+                    rating: 4,
+                    title: "Data-Driven Investment Philosophy",
+                    review: "This book convinced me to maintain a higher equity allocation in my portfolio despite market volatility. Siegel's historical data on asset class returns is comprehensive and well-presented. The analysis of different economic periods and their impact on various investments is enlightening. Some sections can feel academic, but the practical implications for portfolio construction are clear. The book provides excellent ammunition against the fear-driven decision making that destroys long-term wealth.",
+                    reviewer: "Catherine Moore, Retirement Planning",
+                    date: "2024-02-28",
+                    bookId: 9
+                }
+            ],
+            10: [ // Unshakeable
+                {
+                    id: 20,
+                    rating: 3,
+                    title: "Good Introduction, Limited Depth",
+                    review: "Robbins does an excellent job making investing accessible to beginners and his interviews with top investors provide valuable insights. The emphasis on low-cost index investing and avoiding common mistakes is sound advice. However, the book feels more like a motivational guide than a deep investment text. The sections on asset allocation and rebalancing are helpful, but experienced investors won't find much new information. It's a good starting point for those new to investing.",
+                    reviewer: "Gregory Adams, Financial Coach",
+                    date: "2024-02-20",
+                    bookId: 10
+                },
+                {
+                    id: 21,
+                    rating: 4,
+                    title: "Accessible and Motivating",
+                    review: "As someone intimidated by investing, this book provided the confidence to start building a diversified portfolio. Robbins' storytelling ability makes financial concepts engaging and memorable. The interviews with Ray Dalio and other successful investors are particularly valuable. While the book may be too basic for experienced investors, it serves its purpose as an accessible introduction to sound investing principles. The emphasis on psychological aspects of investing is especially helpful for beginners.",
+                    reviewer: "Sandra Wilson, Small Business Owner",
+                    date: "2024-03-25",
+                    bookId: 10
+                }
+            ]
+        };
+
+        let searchTerm = '';
+        let sortBy = 'title';
+        let selectedBook = null;
+        let reviewForm = {
+            rating: 5,
+            title: '',
+            review: '',
+            reviewer: ''
+        };
+
+        // Book Data
+        const books = [
+            {
+                id: 1,
+                title: "The Intelligent Investor",
+                author: "Benjamin Graham",
+                description: "The definitive book on value investing, teaching fundamental analysis and long-term investment strategies. Graham's timeless principles have guided generations of successful investors, including Warren Buffett.",
+                category: "Value Investing",
+                difficulty: "Intermediate",
+                pages: 623,
+                coverClass: "cover-blue"
+            },
+            {
+                id: 2,
+                title: "Common Stocks and Uncommon Profits",
+                author: "Philip Fisher",
+                description: "Fisher's growth investing philosophy emphasizing qualitative analysis, management quality, and long-term growth potential of companies through his famous 15-point checklist.",
+                category: "Growth Investing",
+                difficulty: "Intermediate",
+                pages: 271,
+                coverClass: "cover-green"
+            },
+            {
+                id: 3,
+                title: "A Random Walk Down Wall Street",
+                author: "Burton G. Malkiel",
+                description: "A comprehensive guide to efficient market theory and passive investing strategies, advocating for index fund investing over active stock picking with compelling data.",
+                category: "Market Theory",
+                difficulty: "Beginner",
+                pages: 448,
+                coverClass: "cover-purple"
+            },
+            {
+                id: 4,
+                title: "One Up on Wall Street",
+                author: "Peter Lynch",
+                description: "Lynch's practical approach to stock picking, emphasizing investing in what you know and understanding business fundamentals through real-world examples from his Fidelity Magellan Fund.",
+                category: "Stock Picking",
+                difficulty: "Beginner",
+                pages: 304,
+                coverClass: "cover-red"
+            },
+            {
+                id: 5,
+                title: "The Little Book of Common Sense Investing",
+                author: "John C. Bogle",
+                description: "Bogle's powerful case for low-cost index fund investing, demonstrating how simple strategies often outperform complex ones while minimizing fees and taxes.",
+                category: "Index Investing",
+                difficulty: "Beginner",
+                pages: 216,
+                coverClass: "cover-teal"
+            },
+            {
+                id: 6,
+                title: "Reminiscences of a Stock Operator",
+                author: "Edwin Lefèvre",
+                description: "A fictionalized biography of legendary trader Jesse Livermore, offering timeless insights into market psychology, trading strategies, and the emotional challenges of speculation.",
+                category: "Trading Psychology",
+                difficulty: "Intermediate",
+                pages: 298,
+                coverClass: "cover-orange"
+            },
+            {
+                id: 7,
+                title: "Market Wizards",
+                author: "Jack D. Schwager",
+                description: "Fascinating interviews with top traders revealing their diverse strategies, philosophies, and psychological approaches to successful trading across different markets and time periods.",
+                category: "Trading Strategies",
+                difficulty: "Advanced",
+                pages: 458,
+                coverClass: "cover-indigo"
+            },
+            {
+                id: 8,
+                title: "The Essays of Warren Buffett",
+                author: "Warren Buffett, edited by Lawrence A. Cunningham",
+                description: "Buffett's shareholder letters thoughtfully compiled into lessons on corporate governance, investing principles, and business philosophy from the world's most successful investor.",
+                category: "Value Investing",
+                difficulty: "Intermediate",
+                pages: 350,
+                coverClass: "cover-amber"
+            },
+            {
+                id: 9,
+                title: "Stocks for the Long Run",
+                author: "Jeremy J. Siegel",
+                description: "Comprehensive historical analysis of stock market performance spanning over 200 years, demonstrating the long-term superiority of equity investments with rigorous data analysis.",
+                category: "Market Analysis",
+                difficulty: "Intermediate",
+                pages: 368,
+                coverClass: "cover-cyan"
+            },
+            {
+                id: 10,
+                title: "Unshakeable",
+                author: "Tony Robbins",
+                description: "Practical investment strategies and psychological principles for building wealth and financial security, featuring insights from interviews with top financial minds and market experts.",
+                category: "Financial Planning",
+                difficulty: "Beginner",
+                pages: 256,
+                coverClass: "cover-rose"
+            }
+        ];
+
+        // Utility Functions
+        function getAverageRating(bookId) {
+            const bookReviews = reviews[bookId] || [];
+            if (bookReviews.length === 0) return 0;
+            return (bookReviews.reduce((sum, review) => sum + review.rating, 0) / bookReviews.length);
+        }
+
+        function createStars(rating, interactive = false, onRatingChange = null) {
+            const starsHtml = [];
+            for (let i = 1; i <= 5; i++) {
+                const filled = i <= rating ? 'filled' : 'empty';
+                const clickAttr = interactive ? `onclick="handleStarClick(${i})"` : '';
+                starsHtml.push(`
+                    <svg class="star ${filled}" fill="currentColor" stroke="currentColor" viewBox="0 0 24 24" ${clickAttr}>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/>
+                    </svg>
+                `);
+            }
+            return starsHtml.join('');
+        }
+
+        function filterAndSortBooks() {
+            let filtered = books.filter(book => 
+                book.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                book.author.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                book.category.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+
+            switch (sortBy) {
+                case 'rating':
+                    filtered.sort((a, b) => getAverageRating(b.id) - getAverageRating(a.id));
+                    break;
+                case 'author':
+                    filtered.sort((a, b) => a.author.localeCompare(b.author));
+                    break;
+                case 'category':
+                    filtered.sort((a, b) => a.category.localeCompare(b.category));
+                    break;
+                default:
+                    filtered.sort((a, b) => a.title.localeCompare(b.title));
+            }
+
+            return filtered;
+        }
+
+        function renderBooks() {
+            const grid = document.getElementById('books-grid');
+            const noResults = document.getElementById('no-results');
+            const filteredBooks = filterAndSortBooks();
+
+            if (filteredBooks.length === 0) {
+                grid.style.display = 'none';
+                noResults.classList.remove('hidden');
+                return;
+            }
+
+            grid.style.display = 'grid';
+            noResults.classList.add('hidden');
+
+            grid.innerHTML = filteredBooks.map(book => {
+                const avgRating = getAverageRating(book.id);
+                const reviewCount = (reviews[book.id] || []).length;
+
+                return `
+                    <div class="book-card">
+                        <div class="book-cover ${book.coverClass}">
+                            <div class="book-cover-content">
+                                <h3 class="book-cover-title">${book.title}</h3>
+                                <p class="book-cover-author">${book.author}</p>
+                            </div>
+                        </div>
+                        <div class="book-info">
+                            <div class="book-meta">
+                                <span class="category-badge">${book.category}</span>
+                                <span class="difficulty">${book.difficulty}</span>
+                            </div>
+                            <p class="book-description">${book.description}</p>
+                            <div class="book-rating">
+                                <div class="rating-display">
+                                    <div class="stars">${createStars(Math.round(avgRating))}</div>
+                                    <span class="rating-text">${avgRating.toFixed(1)} (${reviewCount})</span>
+                                </div>
+                                <span class="pages">${book.pages} pages</span>
+                            </div>
+                            <button class="view-details-btn" onclick="openBookModal(${book.id})">
+                                View Details & Reviews
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openBookModal(bookId) {
+            selectedBook = books.find(book => book.id === bookId);
+            const modal = document.getElementById('book-modal');
+            
+            // Update modal content
+            document.getElementById('modal-title').textContent = selectedBook.title;
+            document.getElementById('modal-author').textContent = `by ${selectedBook.author}`;
+            document.getElementById('modal-description').textContent = selectedBook.description;
+            
+            // Update meta information
+            document.getElementById('modal-meta').innerHTML = `
+                <span style="display: flex; align-items: center; gap: 0.25rem;">
+                    <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span>${selectedBook.pages} pages</span>
+                </span>
+                <span style="padding: 0.125rem 0.5rem; background: #f1f5f9; border-radius: 0.25rem;">${selectedBook.category}</span>
+                <span style="padding: 0.125rem 0.5rem; background: #f1f5f9; border-radius: 0.25rem;">${selectedBook.difficulty}</span>
+            `;
+
+            // Update rating
+            const avgRating = getAverageRating(bookId);
+            const reviewCount = (reviews[bookId] || []).length;
+            document.getElementById('modal-stars').innerHTML = createStars(Math.round(avgRating));
+            document.getElementById('modal-rating-text').textContent = 
+                `${avgRating.toFixed(1)} average rating from ${reviewCount} expert reviews`;
+
+            renderReviews();
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('book-modal').classList.add('hidden');
+            document.getElementById('review-form').classList.add('hidden');
+            resetReviewForm();
+        }
+
+        function showReviewForm() {
+            const form = document.getElementById('review-form');
+            form.classList.remove('hidden');
+            
+            // Initialize form stars
+            document.getElementById('form-stars').innerHTML = createStars(reviewForm.rating, true);
+        }
+
+        function hideReviewForm() {
+            document.getElementById('review-form').classList.add('hidden');
+            resetReviewForm();
+        }
+
+        function resetReviewForm() {
+            reviewForm = { rating: 5, title: '', review: '', reviewer: '' };
+            document.getElementById('reviewer-name').value = '';
+            document.getElementById('review-title').value = '';
+            document.getElementById('review-text').value = '';
+        }
+
+        function handleStarClick(rating) {
+            reviewForm.rating = rating;
+            document.getElementById('form-stars').innerHTML = createStars(rating, true);
+        }
+
+        function submitReview() {
+            const title = document.getElementById('review-title').value.trim();
+            const review = document.getElementById('review-text').value.trim();
+            const reviewer = document.getElementById('reviewer-name').value.trim();
+
+            if (!title || !review || !reviewer) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const newReview = {
+                id: Date.now(),
+                rating: reviewForm.rating,
+                title,
+                review,
+                reviewer,
+                date: new Date().toISOString().split('T')[0],
+                bookId: selectedBook.id
+            };
+
+            if (!reviews[selectedBook.id]) {
+                reviews[selectedBook.id] = [];
+            }
+            reviews[selectedBook.id].push(newReview);
+
+            // Update total reviews count
+            updateTotalReviews();
+
+            // Re-render
+            renderBooks();
+            renderReviews();
+            hideReviewForm();
+
+            // Update modal rating display
+            const avgRating = getAverageRating(selectedBook.id);
+            const reviewCount = reviews[selectedBook.id].length;
+            document.getElementById('modal-stars').innerHTML = createStars(Math.round(avgRating));
+            document.getElementById('modal-rating-text').textContent = 
+                `${avgRating.toFixed(1)} average rating from ${reviewCount} reviews`;
+        }
+
+        function renderReviews() {
+            const reviewsList = document.getElementById('reviews-list');
+            const noReviews = document.getElementById('no-reviews');
+            const bookReviews = reviews[selectedBook.id] || [];
+
+            if (bookReviews.length === 0) {
+                reviewsList.style.display = 'none';
+                noReviews.classList.remove('hidden');
+                return;
+            }
+
+            reviewsList.style.display = 'flex';
+            noReviews.classList.add('hidden');
+
+            reviewsList.innerHTML = bookReviews.map(review => `
+                <div class="review-item">
+                    <div class="review-header">
+                        <div>
+                            <h5 class="review-title">${review.title}</h5>
+                            <div class="review-meta">
+                                <div class="stars">${createStars(review.rating)}</div>
+                                <span>by ${review.reviewer}</span>
+                                <span>•</span>
+                                <span>${review.date}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="review-text">${review.review}</p>
+                </div>
+            `).join('');
+        }
+
+        function updateTotalReviews() {
+            const totalReviews = Object.values(reviews).flat().length;
+            document.getElementById('total-reviews').textContent = totalReviews;
+        }
+
+        // Event Listeners
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            renderBooks();
+        });
+
+        document.getElementById('sort-select').addEventListener('change', (e) => {
+            sortBy = e.target.value;
+            renderBooks();
+        });
+
+        document.getElementById('close-modal').addEventListener('click', closeModal);
+        document.getElementById('write-review-btn').addEventListener('click', showReviewForm);
+        document.getElementById('cancel-review').addEventListener('click', hideReviewForm);
+        document.getElementById('submit-review').addEventListener('click', submitReview);
+
+        // Close modal when clicking outside
+        document.getElementById('book-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'book-modal') {
+                closeModal();
+            }
+        });
+
+        // Initialize the app
+        renderBooks();
+    </script>
+</body>
+</html>
